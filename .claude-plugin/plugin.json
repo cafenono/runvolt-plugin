@@ -1,0 +1,17 @@
+{
+  "name": "runvolt",
+  "displayName": "runvolt",
+  "version": "0.1.0",
+  "description": "Run CI jobs on runvolt, find out why a run failed, and write .runvolt.yml from Claude.",
+  "author": {
+    "name": "runvolt",
+    "url": "https://runvolt.app"
+  },
+  "homepage": "https://runvolt.app",
+  "repository": "https://github.com/cafenono/runvolt-plugin",
+  "license": "MIT",
+  "keywords": ["ci", "cd", "build", "test", "deploy", "logs"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://github.com/cafenono/runvolt-plugin#readme",
+  "supportUrl": "https://github.com/cafenono/runvolt-plugin/issues"
+}

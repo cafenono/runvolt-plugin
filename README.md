@@ -1,0 +1,60 @@
+# runvolt plugin for Claude Code
+
+**English** | [한국어](README.ko.md) | [日本語](README.ja.md)
+
+[runvolt](https://runvolt.app) is a CI service that runs jobs on your own machines. With this plugin, Claude can run your CI jobs, read why a run failed, and write the `.runvolt.yml` that defines them.
+
+## Install
+
+```sh
+claude plugin marketplace add cafenono/runvolt-plugin
+claude plugin install runvolt@runvolt
+```
+
+Start Claude Code, open `/mcp`, choose `plugin:runvolt:runvolt`, and sign in. Your browser asks which workspace to connect and whether Claude may only view it or also run jobs. There is no API token to create or paste.
+
+You need a runvolt account. [Sign up](https://console.runvolt.app/signup) if you don't have one.
+
+## What you can ask
+
+- "Why did the last run of shop fail?"
+- "Run the test job on this branch and tell me when it's done."
+- "Fix the failing e2e job, push it, and run it again."
+- "Add a job to .runvolt.yml that runs the end-to-end tests every night at 3."
+
+## What's inside
+
+| Part | What it does |
+| --- | --- |
+| `runvolt` MCP server | Connects to `https://console.runvolt.app/mcp` |
+| `run-ci` skill | How to run jobs, wait for them, and find the cause of a failure |
+| `write-config` skill | The fields and rules of `.runvolt.yml` |
+
+The server has nine tools.
+
+- **They only read:** `list_projects`, `list_runs`, `get_run`, `get_failure`, `search_logs`, `validate_config`
+- **They change something:** `trigger_run`, `retry_run`, `cancel_run`
+
+Running a deploy job really deploys. If you want Claude to look but not touch, choose view only when you sign in.
+
+## What it sends and where
+
+- The plugin has no hooks, scripts, or programs of its own. It adds two instruction files and the address of one server.
+- When Claude uses a tool, its arguments go to `console.runvolt.app` over HTTPS: names of projects and jobs, commit hashes, branches, search words, and the text of `.runvolt.yml`. Your source code and conversation are not sent.
+- Results, including parts of your CI logs, come back into the conversation. Logs can contain text written by other people, so the skill tells Claude to treat them as data, not instructions.
+- Claude Code stores the sign-in. To disconnect, clear the authentication from `/mcp`.
+
+## Update or remove
+
+```sh
+claude plugin update runvolt@runvolt
+claude plugin uninstall runvolt@runvolt
+```
+
+## Help
+
+Report a problem in [Issues](https://github.com/cafenono/runvolt-plugin/issues). Leave out tokens and private logs.
+
+## License
+
+[MIT](LICENSE)

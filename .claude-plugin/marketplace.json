@@ -1,0 +1,14 @@
+{
+  "name": "runvolt",
+  "description": "The runvolt plugin for Claude Code.",
+  "owner": {
+    "name": "runvolt",
+    "url": "https://runvolt.app"
+  },
+  "plugins": [
+    {
+      "name": "runvolt",
+      "source": "./"
+    }
+  ]
+}

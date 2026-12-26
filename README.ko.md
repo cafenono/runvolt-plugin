@@ -1,0 +1,60 @@
+# Claude Code용 runvolt 플러그인
+
+[English](README.md) | **한국어** | [日本語](README.ja.md)
+
+[runvolt](https://runvolt.app)는 내 컴퓨터에서 job을 실행하는 CI 서비스입니다. 이 플러그인을 설치하면 Claude가 CI의 job을 실행하고, 실패한 이유를 읽고, job을 정의하는 `.runvolt.yml`을 작성합니다.
+
+## 설치
+
+```sh
+claude plugin marketplace add cafenono/runvolt-plugin
+claude plugin install runvolt@runvolt
+```
+
+Claude Code를 켜고 `/mcp`에서 `plugin:runvolt:runvolt`를 골라 로그인합니다. 브라우저에서 연결할 워크스페이스와, Claude에게 보기만 허용할지 실행까지 허용할지를 고릅니다. API 토큰을 만들거나 붙여 넣을 필요가 없습니다.
+
+runvolt 계정이 필요합니다. 없으면 [가입](https://console.runvolt.app/signup)하세요.
+
+## 이렇게 말해 보세요
+
+- "shop의 마지막 실행이 왜 실패했어?"
+- "이 브랜치에서 test를 실행하고 끝나면 알려 줘."
+- "실패한 e2e를 고쳐서 push하고 다시 실행해 줘."
+- "매일 새벽 3시에 E2E 테스트를 돌리는 job을 .runvolt.yml에 추가해 줘."
+
+## 들어 있는 것
+
+| 구성 | 하는 일 |
+| --- | --- |
+| `runvolt` MCP 서버 | `https://console.runvolt.app/mcp`에 연결합니다. |
+| `run-ci` 스킬 | job을 실행하고, 끝날 때까지 기다리고, 실패한 원인을 찾는 방법 |
+| `write-config` 스킬 | `.runvolt.yml`의 필드와 규칙 |
+
+서버에는 도구가 9개 있습니다.
+
+- **읽기만 하는 도구:** `list_projects`, `list_runs`, `get_run`, `get_failure`, `search_logs`, `validate_config`
+- **무언가를 바꾸는 도구:** `trigger_run`, `retry_run`, `cancel_run`
+
+배포하는 job을 실행하면 실제로 배포합니다. Claude가 보기만 하게 하려면 로그인할 때 보기만 허용하세요.
+
+## 어디로 무엇을 보내는지
+
+- 플러그인에는 훅, 스크립트, 프로그램이 없습니다. 안내 파일 두 개와 서버 주소 하나만 더합니다.
+- Claude가 도구를 쓰면 프로젝트와 job의 이름, 커밋 해시, 브랜치, 검색어, `.runvolt.yml`의 내용을 HTTPS로 `console.runvolt.app`에 보냅니다. 소스 코드와 대화 내용은 보내지 않습니다.
+- CI 로그의 일부를 포함한 결과가 대화로 돌아옵니다. 로그에는 다른 사람이 쓴 글이 섞일 수 있어, 로그를 지시가 아니라 데이터로 다루라고 스킬에 적어 두었습니다.
+- 로그인 정보는 Claude Code가 보관합니다. 연결을 끊으려면 `/mcp`에서 인증을 지우세요.
+
+## 업데이트와 삭제
+
+```sh
+claude plugin update runvolt@runvolt
+claude plugin uninstall runvolt@runvolt
+```
+
+## 도움
+
+문제는 [Issues](https://github.com/cafenono/runvolt-plugin/issues)에 남겨 주세요. 토큰이나 비공개 로그는 적지 마세요.
+
+## 라이선스
+
+[MIT](LICENSE)
