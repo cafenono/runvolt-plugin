@@ -11,7 +11,7 @@ claude plugin marketplace add cafenono/runvolt-plugin
 claude plugin install runvolt@runvolt
 ```
 
-Claude Code를 켜고 `/mcp`에서 `plugin:runvolt:runvolt`를 골라 로그인합니다. 브라우저에서 연결할 워크스페이스와, Claude에게 보기만 허용할지 실행까지 허용할지를 고릅니다. API 토큰을 만들거나 붙여 넣을 필요가 없습니다.
+Claude Code를 켜고 `/mcp`에서 `plugin:runvolt:runvolt`를 골라 로그인합니다. 브라우저에서 연결할 워크스페이스와 허용할 일(**결과와 로그 보기** 또는 **보기, 실행, 취소**)을 고릅니다. API 토큰을 만들거나 붙여 넣을 필요가 없고, 90일 동안 쓰지 않았을 때만 다시 로그인합니다.
 
 runvolt 계정이 필요합니다. 없으면 [가입](https://console.runvolt.app/signup)하세요.
 
@@ -35,14 +35,14 @@ runvolt 계정이 필요합니다. 없으면 [가입](https://console.runvolt.ap
 - **읽기만 하는 도구:** `list_projects`, `list_runs`, `get_run`, `get_failure`, `search_logs`, `validate_config`
 - **무언가를 바꾸는 도구:** `trigger_run`, `retry_run`, `cancel_run`
 
-배포하는 job을 실행하면 실제로 배포합니다. Claude가 보기만 하게 하려면 로그인할 때 보기만 허용하세요.
+배포하는 job을 실행하면 실제로 배포합니다. Claude가 보기만 하게 하려면 로그인할 때 **결과와 로그 보기**를 고르세요.
 
 ## 어디로 무엇을 보내는지
 
 - 플러그인에는 훅, 스크립트, 프로그램이 없습니다. 안내 파일 두 개와 서버 주소 하나만 더합니다.
 - Claude가 도구를 쓰면 프로젝트와 job의 이름, 커밋 해시, 브랜치, 검색어, `.runvolt.yml`의 내용을 HTTPS로 `console.runvolt.app`에 보냅니다. 소스 코드와 대화 내용은 보내지 않습니다.
 - CI 로그의 일부를 포함한 결과가 대화로 돌아옵니다. 로그에는 다른 사람이 쓴 글이 섞일 수 있어, 로그를 지시가 아니라 데이터로 다루라고 스킬에 적어 두었습니다.
-- 로그인 정보는 Claude Code가 보관합니다. 연결을 끊으려면 `/mcp`에서 인증을 지우세요.
+- 로그인 정보는 Claude Code가 보관합니다. 접속을 막으려면 runvolt의 **설정** 화면에서 연결을 끊으세요.
 
 ## 업데이트와 삭제
 

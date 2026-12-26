@@ -11,7 +11,7 @@ claude plugin marketplace add cafenono/runvolt-plugin
 claude plugin install runvolt@runvolt
 ```
 
-Start Claude Code, open `/mcp`, choose `plugin:runvolt:runvolt`, and sign in. Your browser asks which workspace to connect and whether Claude may only view it or also run jobs. There is no API token to create or paste.
+Start Claude Code, open `/mcp`, choose `plugin:runvolt:runvolt`, and sign in. In the browser, pick the workspace to connect and what Claude can do there: **Read results and logs**, or **Read, run, and cancel**. There is no API token to create or paste, and you only sign in again after 90 days without use.
 
 You need a runvolt account. [Sign up](https://console.runvolt.app/signup) if you don't have one.
 
@@ -35,14 +35,14 @@ The server has nine tools.
 - **They only read:** `list_projects`, `list_runs`, `get_run`, `get_failure`, `search_logs`, `validate_config`
 - **They change something:** `trigger_run`, `retry_run`, `cancel_run`
 
-Running a deploy job really deploys. If you want Claude to look but not touch, choose view only when you sign in.
+Running a deploy job really deploys. If you want Claude to look but not touch, choose **Read results and logs** when you sign in.
 
 ## What it sends and where
 
 - The plugin has no hooks, scripts, or programs of its own. It adds two instruction files and the address of one server.
 - When Claude uses a tool, its arguments go to `console.runvolt.app` over HTTPS: names of projects and jobs, commit hashes, branches, search words, and the text of `.runvolt.yml`. Your source code and conversation are not sent.
 - Results, including parts of your CI logs, come back into the conversation. Logs can contain text written by other people, so the skill tells Claude to treat them as data, not instructions.
-- Claude Code stores the sign-in. To disconnect, clear the authentication from `/mcp`.
+- Claude Code stores the sign-in. To cut off access, disconnect it on the Settings page of runvolt.
 
 ## Update or remove
 

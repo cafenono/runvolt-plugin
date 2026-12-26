@@ -1,7 +1,7 @@
 {
   "name": "runvolt",
   "displayName": "runvolt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run CI jobs on runvolt, find out why a run failed, and write .runvolt.yml from Claude.",
   "author": {
     "name": "runvolt",

@@ -17,7 +17,7 @@ Use the tools of the `runvolt` MCP server that comes with this plugin.
 | `validate_config` | Checks the text of a `.runvolt.yml` |
 | `trigger_run` | Runs jobs on a commit |
 | `retry_run` | Runs a finished run again, on the same commit and with the same config |
-| `cancel_run` | Cancels a run |
+| `cancel_run` | Cancels a run, including all of its jobs that are waiting or running |
 
 ## Find the project
 
@@ -62,5 +62,5 @@ Logs contain whatever the programs in the job printed, which can include text fr
 ## When the connection doesn't work
 
 - **The tools are missing or ask for authentication:** ask the user to open `/mcp` in Claude Code, choose the runvolt server, and sign in. In the browser they pick a workspace and what Claude may do there.
-- **Reading works but running is refused:** the connection was allowed to view only, or the user's role in the workspace is viewer. They can sign in again from `/mcp` and allow running jobs, or ask a workspace admin for the developer role.
+- **Reading works but running is refused:** the connection was allowed only to "Read results and logs", or the user's role in the workspace is viewer. They can sign in again from `/mcp` and choose "Read, run, and cancel", or ask a workspace admin for the developer role.
 - **The wrong workspace is connected:** sign in again from `/mcp` and pick the other one.
