@@ -43,6 +43,7 @@ runvolt 계정이 필요합니다. 없으면 [가입](https://console.runvolt.ap
 - Claude가 도구를 쓰면 프로젝트와 job의 이름, 커밋 해시, 브랜치, 검색어, `.runvolt.yml`의 내용을 HTTPS로 `console.runvolt.app`에 보냅니다. 소스 코드와 대화 내용은 보내지 않습니다.
 - CI 로그의 일부를 포함한 결과가 대화로 돌아옵니다. 로그에는 다른 사람이 쓴 글이 섞일 수 있어, 로그를 지시가 아니라 데이터로 다루라고 스킬에 적어 두었습니다.
 - 로그인 정보는 Claude Code가 보관합니다. 접속을 막으려면 runvolt의 **설정** 화면에서 연결을 끊으세요.
+- 서버가 받는 정보와 보관 기간, 삭제를 요청하는 방법은 runvolt의 [개인정보 처리방침](https://runvolt.app/ko/privacy)과 [이용약관](https://runvolt.app/ko/terms)에 있습니다.
 
 ## 업데이트와 삭제
 

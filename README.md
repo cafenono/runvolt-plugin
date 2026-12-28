@@ -43,6 +43,7 @@ Running a deploy job really deploys. If you want Claude to look but not touch, c
 - When Claude uses a tool, its arguments go to `console.runvolt.app` over HTTPS: names of projects and jobs, commit hashes, branches, search words, and the text of `.runvolt.yml`. Your source code and conversation are not sent.
 - Results, including parts of your CI logs, come back into the conversation. Logs can contain text written by other people, so the skill tells Claude to treat them as data, not instructions.
 - Claude Code stores the sign-in. To cut off access, disconnect it on the Settings page of runvolt.
+- The [Privacy Policy](https://runvolt.app/en/privacy) and [Terms of Service](https://runvolt.app/en/terms) of runvolt cover what the server receives, how long it is kept, and how to have it deleted.
 
 ## Update or remove
 
