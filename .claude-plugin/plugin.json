@@ -1,8 +1,8 @@
 {
   "name": "runvolt",
   "displayName": "runvolt",
-  "version": "0.1.3",
-  "description": "Run CI jobs on runvolt, find out why a run failed, and write .runvolt.yml from Claude.",
+  "version": "0.1.4",
+  "description": "Run CI jobs on runvolt, find out why a run failed, fix failing jobs, and write .runvolt.yml from Claude.",
   "author": {
     "name": "runvolt",
     "url": "https://runvolt.app"
