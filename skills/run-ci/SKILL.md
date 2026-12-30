@@ -27,7 +27,7 @@ If the user didn't name a project, call `list_projects` and match its repository
 
 1. **Only pushed commits can run.** Runners fetch the commit from the remote repository, so uncommitted or unpushed changes are not included. If the code to test isn't pushed yet, say so. Commit and push only when the user asked for that.
 2. Pass the full hash from `git rev-parse HEAD` as `commit`, and the branch as `branch`. For a project connected to GitHub, leaving out `commit` runs the latest commit of the branch.
-3. If the project isn't connected to GitHub, runvolt can't read the file from the repository. Pass the `.runvolt.yml` of that commit (`git show <commit>:.runvolt.yml`) as `config`.
+3. runvolt reads `.runvolt.yml` from the commit on GitHub, so jobs in that file run only if the project is connected to GitHub. If it isn't, only the jobs saved in the web app can run. To run the others, a workspace admin has to connect the repository in the project's settings.
 4. The jobs listed under `needs` run first. Set `only` to true to skip them.
 5. Jobs can also be created in the runvolt web app, so a job that isn't in `.runvolt.yml` may still exist. Run it by name in the same way.
 
