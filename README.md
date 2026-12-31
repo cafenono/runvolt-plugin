@@ -41,7 +41,7 @@ Running a deploy job really deploys. If you want Claude to look but not touch, c
 
 ## Fix failed CI on a schedule
 
-Claude Code or Codex can check for new failures every hour or every day and open pull requests for the ones that code can fix. Open the project's settings on [runvolt](https://console.runvolt.app) and follow **Fix failed CI**. It has the text to paste. You review and merge the pull requests, and each check counts toward your own Claude or Codex usage.
+Claude Code or Codex can check for new failures every hour or every day and open pull requests for the ones that code can fix. Open the workspace settings on [runvolt](https://console.runvolt.app) and follow **Fix failed CI**. It has the text to paste, and one task can check every project or just one. You review and merge the pull requests, and each check counts toward your own Claude or Codex usage.
 
 ## What it sends and where
 
