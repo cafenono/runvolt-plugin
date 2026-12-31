@@ -41,7 +41,7 @@ runvolt 계정이 필요합니다. 없으면 [가입](https://console.runvolt.ap
 
 ## 실패한 CI를 정해진 간격으로 고치기
 
-Claude Code나 Codex가 한 시간마다, 또는 하루에 한 번 새 실패를 확인하고 코드로 고칠 수 있는 것을 PR로 올리게 할 수 있습니다. [runvolt](https://console.runvolt.app)의 프로젝트 설정에서 **실패한 CI 고치기**를 따라 하세요. 붙여 넣을 글이 있습니다. PR은 사람이 검토하고 병합하며, 확인할 때마다 자기 Claude나 Codex의 사용량을 씁니다.
+Claude Code나 Codex가 한 시간마다, 또는 하루에 한 번 새 실패를 확인하고 코드로 고칠 수 있는 것을 PR로 올리게 할 수 있습니다. [runvolt](https://console.runvolt.app)의 워크스페이스 설정에서 **실패한 CI 고치기**를 따라 하세요. 붙여 넣을 글이 있고, 예약 하나로 모든 프로젝트를 보거나 하나만 고를 수 있습니다. PR은 사람이 검토하고 병합하며, 확인할 때마다 자기 Claude나 Codex의 사용량을 씁니다.
 
 ## 어디로 무엇을 보내는지
 
