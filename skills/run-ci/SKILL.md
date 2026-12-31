@@ -10,11 +10,13 @@ Use the tools of the `runvolt` MCP server that comes with this plugin.
 | Tool | What it does |
 | --- | --- |
 | `list_projects` | Lists the projects in the connected workspace, with their repositories |
+| `get_project` | Shows the secrets, AWS roles, and runner labels a project's jobs can use, and whether it is connected to GitHub |
 | `list_runs` | Lists recent runs and the status of each job. Takes an optional `project` |
 | `list_failures` | Lists the jobs that failed recently, since when, and whether they still fail. Leaves out runs of pull requests |
 | `get_run` | Shows one run. With `wait_seconds` (up to 50) it waits for the run to finish |
 | `get_failure` | Shows why each failed job failed: the reason, the script, the lines that look like errors, and the end of the log |
 | `search_logs` | Searches one job's log, or reads it from a given line |
+| `get_job_guide` | Explains how to write jobs in `.runvolt.yml` |
 | `validate_config` | Checks the text of a `.runvolt.yml` |
 | `trigger_run` | Runs jobs on a commit |
 | `retry_run` | Runs a finished run again, on the same commit and with the same config |
