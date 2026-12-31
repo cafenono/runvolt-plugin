@@ -30,14 +30,14 @@ runvoltのアカウントが必要です。お持ちでない場合は[登録](h
 | `runvolt` MCPサーバー | `https://console.runvolt.app/mcp`に接続します。 |
 | `run-ci`スキル | ジョブを実行し、終わるまで待ち、失敗の原因を見つける方法 |
 | `fix-ci`スキル | 新しく失敗したジョブを探し、コードで直せるものを直してPRを作る方法 |
-| `write-config`スキル | `.runvolt.yml`のフィールドとルール |
+| `write-config`スキル | サーバーが渡す案内に沿って`.runvolt.yml`にジョブを書く方法 |
 
-サーバーには10のツールがあります。
+サーバーには12のツールがあります。ジョブの書き方の案内は、サーバーのスキル`create-job`としても渡します。
 
-- **読むだけのツール:** `list_projects`、`list_runs`、`list_failures`、`get_run`、`get_failure`、`search_logs`、`validate_config`
+- **読むだけのツール:** `list_projects`、`get_project`、`list_runs`、`list_failures`、`get_run`、`get_failure`、`search_logs`、`get_job_guide`、`validate_config`
 - **何かを変えるツール:** `trigger_run`、`retry_run`、`cancel_run`
 
-デプロイするジョブを実行すると、実際にデプロイされます。Claudeに閲覧だけをさせたい場合は、ログイン時に**結果とログの閲覧**を選んでください。
+ジョブを作成したり編集したりするツールはありません。Claudeはリポジトリにジョブを書くので、コードと同じようにレビューできます。デプロイするジョブを実行すると、実際にデプロイされます。Claudeに閲覧だけをさせたい場合は、ログイン時に**結果とログの閲覧**を選んでください。
 
 ## 失敗したCIを定期的に直す
 

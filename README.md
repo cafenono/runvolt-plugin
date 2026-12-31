@@ -30,14 +30,14 @@ You need a runvolt account. [Sign up](https://console.runvolt.app/signup) if you
 | `runvolt` MCP server | Connects to `https://console.runvolt.app/mcp` |
 | `run-ci` skill | How to run jobs, wait for them, and find the cause of a failure |
 | `fix-ci` skill | How to find jobs that started failing, fix what the code can fix, and open pull requests |
-| `write-config` skill | The fields and rules of `.runvolt.yml` |
+| `write-config` skill | How to write jobs in `.runvolt.yml`, following the guide the server gives |
 
-The server has ten tools.
+The server has twelve tools, and it offers the guide for writing jobs as a skill of its own, `create-job`.
 
-- **They only read:** `list_projects`, `list_runs`, `list_failures`, `get_run`, `get_failure`, `search_logs`, `validate_config`
+- **They only read:** `list_projects`, `get_project`, `list_runs`, `list_failures`, `get_run`, `get_failure`, `search_logs`, `get_job_guide`, `validate_config`
 - **They change something:** `trigger_run`, `retry_run`, `cancel_run`
 
-Running a deploy job really deploys. If you want Claude to look but not touch, choose **Read results and logs** when you sign in.
+No tool creates or edits a job. Claude writes jobs in your repository, so they go through your own review. Running a deploy job really deploys. If you want Claude to look but not touch, choose **Read results and logs** when you sign in.
 
 ## Fix failed CI on a schedule
 

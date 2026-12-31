@@ -30,14 +30,14 @@ runvolt 계정이 필요합니다. 없으면 [가입](https://console.runvolt.ap
 | `runvolt` MCP 서버 | `https://console.runvolt.app/mcp`에 연결합니다. |
 | `run-ci` 스킬 | job을 실행하고, 끝날 때까지 기다리고, 실패한 원인을 찾는 방법 |
 | `fix-ci` 스킬 | 새로 실패한 job을 찾아 코드로 고칠 수 있는 것을 고치고 PR을 올리는 방법 |
-| `write-config` 스킬 | `.runvolt.yml`의 필드와 규칙 |
+| `write-config` 스킬 | 서버가 주는 안내에 따라 `.runvolt.yml`에 job을 적는 방법 |
 
-서버에는 도구가 10개 있습니다.
+서버에는 도구가 12개 있습니다. job을 적는 안내는 서버의 스킬 `create-job`으로도 줍니다.
 
-- **읽기만 하는 도구:** `list_projects`, `list_runs`, `list_failures`, `get_run`, `get_failure`, `search_logs`, `validate_config`
+- **읽기만 하는 도구:** `list_projects`, `get_project`, `list_runs`, `list_failures`, `get_run`, `get_failure`, `search_logs`, `get_job_guide`, `validate_config`
 - **무언가를 바꾸는 도구:** `trigger_run`, `retry_run`, `cancel_run`
 
-배포하는 job을 실행하면 실제로 배포합니다. Claude가 보기만 하게 하려면 로그인할 때 **결과와 로그 보기**를 고르세요.
+job을 만들거나 고치는 도구는 없습니다. Claude는 저장소에 job을 적으므로 코드처럼 리뷰할 수 있습니다. 배포하는 job을 실행하면 실제로 배포합니다. Claude가 보기만 하게 하려면 로그인할 때 **결과와 로그 보기**를 고르세요.
 
 ## 실패한 CI를 정해진 간격으로 고치기
 
